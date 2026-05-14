@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ data.name }} — Portfolio</title>
+  <meta name="description" content="Portfolio of {{ data.name }}, a {{ data.title }} specializing in ROS2, robotics software, and machine learning." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ════════════ NAVIGATION ════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo">&lt;SC /&gt;</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ════════════ HERO ════════════ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-greeting"><span class="wave">👋</span> Hello, I'm</p>
+          <h1 class="hero-name"><span class="gradient">{{ data.name }}</span></h1>
+          <p class="hero-role">{{ data.title }}</p>
+          <p class="hero-desc">{{ data.tagline }}</p>
+          <div class="hero-btns">
+            <a href="#contact" class="btn btn-primary">✉️ Get in Touch</a>
+            <a href="#projects" class="btn btn-outline">🚀 View Projects</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="profile-frame">
+            <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Photo of {{ data.name }}" />
+            <div class="float-badge">🤖 ROS2 Developer</div>
+            <div class="float-badge">🧠 ML Enthusiast</div>
+            <div class="float-badge">⚡ CGPA 9.54</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ ABOUT ════════════ -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="section-label">who i am</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>{{ data.about }}</p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-number">9.54</div>
+              <div class="stat-label">Current CGPA</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">97.2%</div>
+              <div class="stat-label">12th Percentage</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">94.17%</div>
+              <div class="stat-label">10th Percentage</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">4+</div>
+              <div class="stat-label">Focus Areas</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-interests reveal">
+          {% for item in data.interests %}
+          <div class="interest-card">
+            <div class="interest-icon">{{ item.icon }}</div>
+            <div>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.desc }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ EDUCATION ════════════ -->
+  <section class="section" id="education">
+    <div class="container">
+      <p class="section-label">my journey</p>
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        {% for edu in data.education %}
+        <div class="timeline-item reveal">
+          <div class="edu-card">
+            <div class="edu-header">
+              <span class="edu-icon">{{ edu.icon }}</span>
+              <span class="edu-degree">{{ edu.degree }}</span>
+            </div>
+            <p class="edu-institution">{{ edu.institution }}</p>
+            <div class="edu-meta">
+              <span>📅 {{ edu.period }}</span>
+              <span class="edu-score">🏆 {{ edu.score }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ SKILLS ════════════ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <p class="section-label">what i know</p>
+      <h2 class="section-title">Skills & Technologies</h2>
+      <div class="skills-grid">
+        {% for skill in data.skills %}
+        <div class="skill-item reveal">
+          <div class="skill-top">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" data-width="{{ skill.level }}"></div>
+          </div>
+          <span class="skill-cat" data-cat="{{ skill.cat }}">{{ skill.cat }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ PROJECTS ════════════ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <p class="section-label">my work</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        {% for proj in data.projects %}
+        <div class="project-card reveal">
+          <div class="project-icon">{{ proj.icon }}</div>
+          <h3>{{ proj.title }}</h3>
+          <p>{{ proj.desc }}</p>
+          <div class="project-tags">
+            {% for tag in proj.tags %}
+            <span>{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ CONTACT ════════════ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <p class="section-label">get in touch</p>
+      <h2 class="section-title">Contact Me</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info reveal">
+          <h3>Let's build something amazing together.</h3>
+          <p>Whether you have a project idea, a collaboration proposal, or just want to say hi — I'd love to hear from you!</p>
+          <div class="contact-detail">
+            <div class="icon-circle">📧</div>
+            <span>{{ data.email }}</span>
+          </div>
+          <div class="contact-detail">
+            <div class="icon-circle">📍</div>
+            <span>Bangalore, India</span>
+          </div>
+          <div class="contact-detail">
+            <div class="icon-circle">🎓</div>
+            <span>Dayananda Sagar College of Engineering</span>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your idea..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message 🚀</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <p>Designed & built with <span class="heart">♥</span> by {{ data.name }} — 2025</p>
+    </div>
+  </footer>
+
+  <!-- ════════════ JS ════════════ -->
+  <script>
+    /* ── Navbar scroll effect ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ── Hamburger ── */
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+
+    /* ── Scroll reveal ── */
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    /* ── Skill bars animation ── */
+    const skillObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const bar = e.target.querySelector('.skill-fill');
+          if (bar) bar.style.width = bar.dataset.width + '%';
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.skill-item').forEach(el => skillObs.observe(el));
+
+    /* ── Contact form ── */
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      const body = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value,
+      };
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        status.textContent = data.msg;
+        status.className = 'form-status ' + (data.status === 'success' ? 'success' : 'error');
+        if (data.status === 'success') e.target.reset();
+      } catch {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.className = 'form-status error';
+      }
+    });
+  </script>
+</body>
+</html>
